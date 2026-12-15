@@ -67,7 +67,20 @@ public class Persona implements Serializable {
 
 
     public static void addPersona(Persona persona){
+        String _SQL_INSERT = "INSERT INTO persona (nombre, apellido, cedula) VALUES (?, ?, ?)";
 
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(_SQL_INSERT)) {
+
+            ps.setString(1, persona.getNombre());
+            ps.setString(2, persona.getApellido());
+            ps.setString(3, persona.getCedula());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
     }
     public static List<Persona> listar() {

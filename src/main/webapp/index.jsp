@@ -9,7 +9,7 @@
 <h1>Gestión de Usuarios - Listar</h1>
 
 
-	<a href="">Nueva Persona</a>
+	<a href="${pageContext.request.contextPath}/registrar">Nueva Persona</a>
 
 	<table>
 		<thead>
