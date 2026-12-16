@@ -25,8 +25,8 @@
 </header>
 <dialog id="ayuda" aria-labelledby="titulo-ayuda">
     <h2 id="titulo-ayuda">Cómo usar la agenda</h2>
-    <p>En <strong>Mis contactos</strong>, busca por nombre, apellido, número de contacto o ID. Pulsa el encabezado de una columna para ordenar el listado.</p>
-    <p>Usa <strong>Nuevo contacto</strong> para registrar una persona.</p>
+    <p>En <strong>Mis contactos</strong>, busca por nombre, apellido, cédula o ID. Pulsa el encabezado de una columna para ordenar el listado.</p>
+    <p>Usa <strong>Nuevo contacto</strong> para registrar una persona. Cada cédula debe ser única.</p>
     <p>En cada fila puedes editar los datos o solicitar la eliminación. Tendrás que confirmarla antes de que se borre el contacto.</p>
     <form method="dialog"><button type="submit" class="boton primario">Entendido</button></form>
 </dialog>
