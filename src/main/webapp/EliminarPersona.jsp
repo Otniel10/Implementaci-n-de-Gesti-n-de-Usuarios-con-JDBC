@@ -1,34 +1,28 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-
-<%@ taglib prefix="c" uri="jakarta.tags.core"%>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Eliminar Persona</title>
-</head>
-<body>
-
-    <h1>Gestión de Usuarios - Eliminar</h1>
-
-    <p>¿Está seguro de eliminar a la siguiente persona?</p>
-
-    <p>Id: ${persona.id}</p>
-    <p>Cédula: <c:out value="${persona.cedula}"/></p>
-    <p>Nombre: <c:out value="${persona.nombre}"/></p>
-    <p>Apellido: <c:out value="${persona.apellido}"/></p>
-
-    <form action="EliminarPersona" method="post">
-
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:if test="${empty persona}"><c:redirect url="/listar"/></c:if>
+<c:set var="titulo" value="Eliminar contacto"/>
+<%@ include file="WEB-INF/cabecera.jspf" %>
+<main class="ficha">
+    <a class="volver" href="listar"><svg aria-hidden="true"><use href="assets/iconos.svg#volver"/></svg>Volver a contactos</a>
+    <form class="panel contenido" action="EliminarPersona" method="post">
+        <div class="fila encabezado">
+            <span class="simbolo alerta"><svg aria-hidden="true"><use href="assets/iconos.svg#eliminar"/></svg></span>
+            <div>
+                <h1>¿Eliminar contacto?</h1>
+                <p>Esta acción no se puede deshacer.</p>
+            </div>
+        </div>
+        <div class="datos">
+            <h2><c:out value="${persona.nombre} ${persona.apellido}"/></h2>
+            <p>Cédula <strong><c:out value="${persona.cedula}"/></strong> · ID ${persona.id}</p>
+        </div>
         <input type="hidden" name="id" value="${persona.id}">
-
-        <input type="submit" value="Confirmar eliminación">
-
-        <a href="listar">Cancelar</a>
-
+        <div class="fila controles">
+            <a class="boton" href="listar">Cancelar</a>
+            <button class="boton peligro" type="submit">Eliminar contacto</button>
+        </div>
     </form>
-
+</main>
 </body>
 </html>
