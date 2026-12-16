@@ -25,8 +25,8 @@ function iniciarListado() {
     const contactos = Array.from(tabla.rows, fila => {
         const id = fila.querySelector('.id').textContent;
         const nombre = fila.querySelector('.identidad span:last-child').textContent;
-        const cedula = fila.querySelector('.cedula').textContent;
-        return { fila, id, nombre, cedula, texto: normalizar([id, nombre, cedula].join(' ')) };
+        const numero = fila.querySelector('.numero').textContent;
+        return { fila, id, nombre, numero, texto: normalizar([id, nombre, numero].join(' ')) };
     });
 
     function mostrar() {

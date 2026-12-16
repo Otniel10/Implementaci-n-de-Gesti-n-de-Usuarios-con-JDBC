@@ -15,7 +15,7 @@
         </div>
         <div class="datos">
             <h2><c:out value="${persona.nombre} ${persona.apellido}"/></h2>
-            <p>Cédula <strong><c:out value="${persona.cedula}"/></strong> · ID ${persona.id}</p>
+            <p>Número <strong><c:out value="${persona.numeroDeContacto}"/></strong> · ID ${persona.id}</p>
         </div>
         <input type="hidden" name="id" value="${persona.id}">
         <div class="fila controles">
