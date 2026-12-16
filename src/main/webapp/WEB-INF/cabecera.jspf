@@ -1,0 +1,32 @@
+<%@ page pageEncoding="UTF-8" %>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${titulo} · Mi agenda</title>
+    <link rel="icon" href="assets/agenda.svg">
+    <link rel="stylesheet" href="assets/agenda.css">
+    <script src="assets/agenda.js" defer></script>
+</head>
+<body>
+<header class="barra">
+    <div class="ancho fila">
+        <a class="marca" href="listar"><img src="assets/agenda.svg" alt="" width="39" height="39">Mi agenda</a>
+        <button type="button" class="ayuda" id="abrir-ayuda" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="assets/iconos.svg#ayuda"/></svg>Ayuda
+        </button>
+        <c:if test="${listado}">
+            <a class="boton primario" href="registrar">
+                <svg aria-hidden="true"><use href="assets/iconos.svg#mas"/></svg>Nuevo contacto
+            </a>
+        </c:if>
+    </div>
+</header>
+<dialog id="ayuda" aria-labelledby="titulo-ayuda">
+    <h2 id="titulo-ayuda">Cómo usar la agenda</h2>
+    <p>En <strong>Mis contactos</strong>, busca por nombre, apellido, cédula o ID. Pulsa el encabezado de una columna para ordenar el listado.</p>
+    <p>Usa <strong>Nuevo contacto</strong> para registrar una persona. Cada cédula debe ser única.</p>
+    <p>En cada fila puedes editar los datos o solicitar la eliminación. Tendrás que confirmarla antes de que se borre el contacto.</p>
+    <form method="dialog"><button type="submit" class="boton primario">Entendido</button></form>
+</dialog>

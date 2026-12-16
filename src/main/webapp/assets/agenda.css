@@ -1,0 +1,220 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+    --texto: #182541;
+    --secundario: #596781;
+    --borde: #dfe5ef;
+    --azul: #3155e7;
+    --rojo: #bf3146;
+    --fondo: #f5f7fc;
+}
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+a, button { color: var(--azul); text-decoration: none; cursor: pointer; }
+button, input { font: inherit; }
+button { background: none; border: 0; padding: 0; }
+button, a { font-weight: 600; transition: background-color .15s, color .15s; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #7397ff;
+    outline-offset: 3px;
+}
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 38px; letter-spacing: -.045em; line-height: 1.2; }
+h2 { font-size: 21px; letter-spacing: -.02em; }
+p, small { color: var(--secundario); }
+.ancho { width: min(1090px, 90%); margin: 0 auto 50px; }
+.fila, .marca, .boton, .ayuda, .acciones a, .volver, th button, .identidad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.barra { background: white; border-bottom: 1px solid var(--borde); }
+.barra .ancho { min-height: 82px; gap: 30px; margin-bottom: 0; }
+.marca { margin-right: auto; color: var(--texto); font-size: 23px; font-weight: 700; letter-spacing: -.04em; gap: 11px; }
+.ayuda, .volver { color: var(--secundario); font-size: 15px; }
+.ayuda:hover, .volver:hover, th button:hover { color: var(--azul); }
+.boton {
+    padding: 11px 19px;
+    border-radius: 10px;
+    font-size: 15px;
+    justify-content: center;
+    color: var(--secundario);
+    border: 1px solid var(--borde);
+    background: white;
+}
+.boton:hover { background: var(--fondo); }
+.primario, .peligro { background: var(--azul); border-color: transparent; color: white; box-shadow: 0 2px 4px #263f9b19; }
+.primario:hover { background: #203fc5; }
+.peligro { background: var(--rojo); }
+.peligro:hover { background: #9e2539; }
+.portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 4% 18px 0;
+}
+.buscador { width: min(480px, 55%); }
+.buscador h1 { display: flex; align-items: center; gap: 15px; margin-bottom: 23px; }
+.contador { border-radius: 12px; padding: 5px 12px; color: #2d51d7; background: #e1e8ff; font-size: 18px; letter-spacing: 0; }
+input {
+    border: 1px solid #cfd7e6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    width: 100%;
+    color: var(--texto);
+    background: white;
+    font-weight: 400;
+    min-height: 48px;
+}
+.buscar { display: block; position: relative; }
+.buscar input { padding-left: 48px; box-shadow: 0 2px 4px #24325a06; }
+.buscar svg { position: absolute; left: 17px; top: calc(50% - 10px); color: var(--secundario); }
+input::placeholder { color: #68758b; }
+.panel, dialog {
+    background: white;
+    border-radius: 18px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 8px 28px #21356507, 0 2px 6px #21356504;
+}
+.directorio { overflow: hidden; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { border-bottom: 1px solid #e7ebf3; padding: 17px 22px; }
+th { background: #fafbfe; color: var(--secundario); font-weight: 600; font-size: 14px; }
+th:first-child, td:first-child { width: 10%; padding-left: 32px; }
+th:nth-child(3) { width: 24%; }
+th button { color: inherit; }
+th button svg { width: 15px; height: 15px; opacity: .6; }
+th[aria-sort] button { color: var(--azul); }
+th[aria-sort] svg { opacity: 1; }
+th[aria-sort="descending"] svg { transform: scaleX(-1); }
+tbody tr:hover { background: #fbfcff; }
+.id, .cedula { color: #465571; font-variant-numeric: tabular-nums; }
+.identidad { gap: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    height: 43px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.tono-0 { background: #e1e9ff; color: #2f50c6; }
+.tono-1 { background: #d6f5ed; color: #126b59; }
+.tono-2 { background: #ffebd9; color: #984713; }
+.tono-3 { background: #eee6ff; color: #6941af; }
+.tono-4 { background: #ffe3ec; color: #a72d60; }
+.acciones { width: 1%; padding-right: 32px; }
+.acciones .fila { gap: 12px; }
+.acciones a { padding: 8px 12px; border-radius: 9px; font-size: 14px; gap: 7px; }
+.acciones svg { width: 17px; height: 17px; }
+.editar { background: #eef3ff; color: #294fd0; }
+.editar:hover { background: #dae5ff; }
+.eliminar { background: #fff1f3; color: var(--rojo); }
+.eliminar:hover { background: #ffdee3; }
+.vacio { text-align: center; padding: 40px 12px; }
+.vacio h2 { margin-bottom: 8px; }
+.pie { padding: 18px 32px; color: var(--secundario); font-size: 14px; justify-content: space-between; }
+.pie nav > * { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; }
+.pie nav button { border: 1px solid var(--borde); }
+.pie nav button:hover:enabled, #pagina { background: #edf2ff; color: var(--azul); }
+.pie nav button:disabled { color: #aeb8c8; cursor: default; }
+
+/* Registro, edición y confirmación */
+.ficha { width: min(620px, 92%); margin: 42px auto; }
+.volver { width: fit-content; margin-bottom: 20px; }
+.contenido, dialog { padding: 34px; }
+.encabezado { gap: 18px; }
+.encabezado h1 { font-size: 29px; margin-bottom: 4px; }
+.encabezado p { font-size: 15px; }
+.simbolo { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; color: var(--azul); background: #eaf0ff; flex-shrink: 0; }
+.simbolo svg { width: 28px; height: 28px; }
+.alerta { color: var(--rojo); background: #ffe9ec; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin: 30px 0; }
+.campos label { font-weight: 600; font-size: 15px; min-width: 0; }
+.campos label:last-child { grid-column: 1 / -1; }
+.campos input, small { display: block; margin-top: 7px; }
+small { font-weight: 400; font-size: 14px; }
+.controles { padding-top: 24px; justify-content: flex-end; border-top: 1px solid var(--borde); gap: 12px; }
+.datos { padding: 22px; margin: 28px 0; background: var(--fondo); border-radius: 12px; overflow-wrap: anywhere; }
+.datos p { margin-top: 4px; }
+dialog { width: min(440px, 92%); color: var(--texto); }
+dialog::backdrop { background: #101d3f66; }
+dialog p { margin-top: 16px; }
+dialog button { margin: 24px 0 0 auto; }
+
+@media (max-width: 900px) {
+    .ancho { width: 94%; }
+    .portada { padding-right: 0; }
+    .portada img { width: 32%; height: auto; }
+    .buscador { width: 62%; }
+    th, td { padding: 16px 10px; }
+    th:first-child, td:first-child { padding-left: 18px; }
+    .acciones { padding-right: 18px; }
+    .acciones .fila { gap: 6px; }
+    .acciones a { padding: 9px; }
+    .cedula { overflow-wrap: anywhere; }
+}
+@media (max-width: 740px) {
+    .ancho { width: 92%; }
+    .barra .ancho { gap: 12px; min-height: 68px; }
+    .marca { font-size: 18px; gap: 6px; }
+    .marca img { width: 30px; height: 30px; }
+    .ayuda { font-size: 0; gap: 0; padding: 6px; }
+    .barra .boton { padding: 10px; font-size: 14px; gap: 4px; }
+    .portada { padding: 30px 0 20px; }
+    .portada img, th.acciones { display: none; }
+    .buscador { width: 100%; }
+    .buscador h1 { margin-bottom: 18px; font-size: 30px; }
+    .contador { font-size: 16px; }
+    table, thead, tbody { display: block; }
+    thead tr { display: flex; justify-content: space-between; background: #fafbfe; border-bottom: 1px solid var(--borde); padding: 0 16px; }
+    th:first-child, th:nth-child(3), th { padding: 14px 0; width: auto; border: none; font-size: 13px; }
+    th button { gap: 4px; }
+    tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px; padding: 16px; border-bottom: 1px solid var(--borde); }
+    td, td:first-child, td.acciones { width: auto; padding: 0; border: none; }
+    .nombre { grid-column: 1; grid-row: 1; }
+    .id { grid-column: 2; grid-row: 1; font-size: 13px; text-align: right; }
+    .id::before { content: "ID "; }
+    .cedula { grid-column: 1 / -1; font-size: 14px; margin-left: 52px; }
+    .cedula::before { content: "Cédula "; }
+    .identidad { display: block; position: relative; padding-left: 52px; }
+    .avatar { position: absolute; left: 0; top: 3px; width: 40px; height: 40px; }
+    .acciones { grid-column: 1 / -1; margin-top: 10px; }
+    .acciones a { flex: 1; justify-content: center; }
+    .pie { padding: 16px; flex-wrap: wrap; font-size: 13px; }
+    .ficha { margin-top: 24px; }
+    .contenido, dialog { padding: 22px 18px; }
+    .campos { grid-template-columns: 1fr; gap: 15px; margin: 24px 0; }
+    .campos input { font-size: 16px; }
+    .encabezado { gap: 12px; }
+    .encabezado h1 { font-size: 23px; }
+    .encabezado p { font-size: 14px; }
+    .simbolo { width: 42px; height: 42px; border-radius: 12px; }
+    .simbolo svg { width: 22px; height: 22px; }
+    .controles { gap: 8px; }
+    .controles .boton { padding: 11px 12px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+    .barra .ancho { gap: 4px; }
+    .barra .boton { font-size: 13px; padding: 10px 6px; }
+    .marca { font-size: 16px; }
+    .controles { flex-direction: column-reverse; }
+    .controles .boton { width: 100%; }
+    th button { font-size: 12px; }
+}
