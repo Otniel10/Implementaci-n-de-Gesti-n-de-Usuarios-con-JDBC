@@ -218,3 +218,57 @@ dialog button { margin: 24px 0 0 auto; }
     .controles .boton { width: 100%; }
     th button { font-size: 12px; }
 }
+
+/* Presentación del directorio y las fichas */
+:root {
+    --texto: #202c45;
+    --secundario: #50617a;
+    --azul: #2855d9;
+    --fondo: #f2f5fa;
+    --borde: #dce4ef;
+}
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 90% 0%, #e4edff 0, transparent 38%), var(--fondo);
+}
+.barra { box-shadow: 0 2px 12px #263b6410; }
+.marca { letter-spacing: -.035em; }
+.portada {
+    margin: 28px 0 24px;
+    padding: 24px 32px;
+    border: 1px solid #d6e2f8;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #fff 12%, #e9f0ff 100%);
+}
+.sobrelinea {
+    color: #3559b2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.buscador h1 { margin-bottom: 16px; }
+.contador { border-radius: 30px; }
+.directorio, .contenido { box-shadow: 0 8px 24px #243d6610; }
+th { background: #f1f5fc; }
+tbody tr:hover { background: #f1f6ff; }
+.acciones a { border: 1px solid transparent; }
+.editar { border-color: #d7e3ff !important; }
+.eliminar { border-color: #f6d7dd !important; }
+.contenido { border-top: 4px solid var(--azul); }
+.contenido:has(.alerta) { border-top-color: var(--rojo); }
+.encabezado .sobrelinea { color: #3559b2; font-size: 11px; }
+.encabezado:has(.alerta) .sobrelinea { color: var(--rojo); }
+.datos { border-left: 3px solid #d9a0aa; }
+.volver { padding: 5px 0; }
+.boton, .acciones a { transition: background-color .15s, box-shadow .15s; }
+.boton:hover, .acciones a:hover { box-shadow: 0 2px 8px #243d6618; }
+@media (max-width: 740px) {
+    .portada { margin: 18px 0; padding: 18px; }
+    .buscador h1 { margin-bottom: 12px; }
+    thead tr, th { background: #f1f5fc; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+}

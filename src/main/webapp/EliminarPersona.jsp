@@ -9,6 +9,7 @@
         <div class="fila encabezado">
             <span class="simbolo alerta"><svg aria-hidden="true"><use href="assets/iconos.svg#eliminar"/></svg></span>
             <div>
+                <p class="sobrelinea">Confirmación</p>
                 <h1>¿Eliminar contacto?</h1>
                 <p>Esta acción no se puede deshacer.</p>
             </div>

@@ -8,6 +8,7 @@
 <main class="ancho">
     <section class="portada" aria-labelledby="titulo">
         <div class="buscador">
+            <p class="sobrelinea">Directorio</p>
             <h1 id="titulo">Mis contactos <span class="contador">${fn:length(personas)}</span></h1>
             <label class="buscar">
                 <svg aria-hidden="true"><use href="assets/iconos.svg#buscar"/></svg>

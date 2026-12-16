@@ -6,6 +6,7 @@
         <div class="fila encabezado">
             <span class="simbolo"><svg aria-hidden="true"><use href="assets/iconos.svg#persona"/></svg></span>
             <div>
+                <p class="sobrelinea">Ficha de contacto</p>
                 <h1>${titulo}</h1>
                 <p>Todos los campos son obligatorios.</p>
             </div>
