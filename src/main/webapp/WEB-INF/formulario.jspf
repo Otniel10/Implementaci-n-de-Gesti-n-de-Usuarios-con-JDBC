@@ -13,6 +13,7 @@
         <c:if test="${not empty persona}">
             <input type="hidden" name="id" value="${persona.id}">
         </c:if>
+        <c:if test="${not empty error}"><p class="error" role="alert"><c:out value="${error}"/></p></c:if>
         <div class="campos">
             <label>Nombre
                 <input name="nombre" id="nombre" autocomplete="given-name" required maxlength="100"
@@ -22,10 +23,10 @@
                 <input name="apellido" id="apellido" autocomplete="family-name" required maxlength="100"
                        pattern=".*\S.*" title="Escribe un apellido" value="${fn:escapeXml(persona.apellido)}">
             </label>
-            <label>Cédula
-                <input name="cedula" id="cedula" inputmode="numeric" required maxlength="20" pattern=".*\S.*"
-                       title="Escribe una cédula" aria-describedby="nota" value="${fn:escapeXml(persona.cedula)}">
-                <small id="nota">Usa una cédula que no esté registrada en otro contacto.</small>
+            <label>Número de contacto
+                <input name="numero_de_contacto" id="numero_de_contacto" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+() .-]*[0-9][0-9+() .-]*"
+                       title="Escribe un número de contacto" aria-describedby="nota" value="${fn:escapeXml(persona.numeroDeContacto)}">
+                <small id="nota">Puedes incluir el código de país, por ejemplo +593.</small>
             </label>
         </div>
         <div class="fila controles">

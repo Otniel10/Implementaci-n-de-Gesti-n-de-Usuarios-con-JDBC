@@ -102,7 +102,7 @@ th[aria-sort] button { color: var(--azul); }
 th[aria-sort] svg { opacity: 1; }
 th[aria-sort="descending"] svg { transform: scaleX(-1); }
 tbody tr:hover { background: #fbfcff; }
-.id, .cedula { color: #465571; font-variant-numeric: tabular-nums; }
+.id, .numero { color: #465571; font-variant-numeric: tabular-nums; }
 .identidad { gap: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .avatar {
     display: grid;
@@ -153,6 +153,7 @@ small { font-weight: 400; font-size: 14px; }
 .controles { padding-top: 24px; justify-content: flex-end; border-top: 1px solid var(--borde); gap: 12px; }
 .datos { padding: 22px; margin: 28px 0; background: var(--fondo); border-radius: 12px; overflow-wrap: anywhere; }
 .datos p { margin-top: 4px; }
+.error { margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: #fff1f3; color: var(--rojo); }
 dialog { width: min(440px, 92%); color: var(--texto); }
 dialog::backdrop { background: #101d3f66; }
 dialog p { margin-top: 16px; }
@@ -168,7 +169,7 @@ dialog button { margin: 24px 0 0 auto; }
     .acciones { padding-right: 18px; }
     .acciones .fila { gap: 6px; }
     .acciones a { padding: 9px; }
-    .cedula { overflow-wrap: anywhere; }
+    .numero { overflow-wrap: anywhere; }
 }
 @media (max-width: 740px) {
     .ancho { width: 92%; }
@@ -191,8 +192,8 @@ dialog button { margin: 24px 0 0 auto; }
     .nombre { grid-column: 1; grid-row: 1; }
     .id { grid-column: 2; grid-row: 1; font-size: 13px; text-align: right; }
     .id::before { content: "ID "; }
-    .cedula { grid-column: 1 / -1; font-size: 14px; margin-left: 52px; }
-    .cedula::before { content: "Cédula "; }
+    .numero { grid-column: 1 / -1; font-size: 14px; margin-left: 52px; }
+    .numero::before { content: "Número "; }
     .identidad { display: block; position: relative; padding-left: 52px; }
     .avatar { position: absolute; left: 0; top: 3px; width: 40px; height: 40px; }
     .acciones { grid-column: 1 / -1; margin-top: 10px; }

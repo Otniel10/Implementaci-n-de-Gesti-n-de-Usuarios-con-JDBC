@@ -11,8 +11,8 @@
             <h1 id="titulo">Mis contactos <span class="contador">${fn:length(personas)}</span></h1>
             <label class="buscar">
                 <svg aria-hidden="true"><use href="assets/iconos.svg#buscar"/></svg>
-                <input id="buscar" type="search" autocomplete="off" aria-label="Buscar por nombre, apellido, cédula o ID"
-                       placeholder="Buscar por nombre, cédula o ID">
+                <input id="buscar" type="search" autocomplete="off" aria-label="Buscar por nombre, apellido, número de contacto o ID"
+                       placeholder="Buscar por nombre, número o ID">
             </label>
         </div>
         <img src="assets/directorio.svg" alt="" width="340" height="190">
@@ -23,7 +23,7 @@
             <tr>
                 <th scope="col" aria-sort="ascending"><button type="button" data-campo="id">ID<svg aria-hidden="true"><use href="assets/iconos.svg#orden"/></svg></button></th>
                 <th scope="col"><button type="button" data-campo="nombre">Nombre y apellido<svg aria-hidden="true"><use href="assets/iconos.svg#orden"/></svg></button></th>
-                <th scope="col"><button type="button" data-campo="cedula">Cédula<svg aria-hidden="true"><use href="assets/iconos.svg#orden"/></svg></button></th>
+                <th scope="col"><button type="button" data-campo="numero">Número<svg aria-hidden="true"><use href="assets/iconos.svg#orden"/></svg></button></th>
                 <th scope="col" class="acciones">Acciones</th>
             </tr>
             </thead>
@@ -37,7 +37,7 @@
                             <span><c:out value="${p.nombre} ${p.apellido}"/></span>
                         </div>
                     </td>
-                    <td class="cedula"><c:out value="${p.cedula}"/></td>
+                    <td class="numero"><c:out value="${p.numeroDeContacto}"/></td>
                     <td class="acciones">
                         <div class="fila">
                             <a class="editar" href="ActualizarPersona?id=${p.id}" aria-label="Editar a ${fn:escapeXml(p.nombre)} ${fn:escapeXml(p.apellido)}">
