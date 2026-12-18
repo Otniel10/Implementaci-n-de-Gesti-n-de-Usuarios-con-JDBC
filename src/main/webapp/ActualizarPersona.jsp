@@ -1,16 +1,7 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: oscar
-  Date: 15/12/26
-  Time: 5:03 p. m.
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-  <head>
-    <title>$Title$</title>
-  </head>
-  <body>
-  $END$
-  </body>
-</html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:if test="${empty persona}"><c:redirect url="/listar"/></c:if>
+<c:set var="titulo" value="Editar contacto"/>
+<c:set var="accion" value="ActualizarPersona"/>
+<%@ include file="WEB-INF/formulario.jspf" %>

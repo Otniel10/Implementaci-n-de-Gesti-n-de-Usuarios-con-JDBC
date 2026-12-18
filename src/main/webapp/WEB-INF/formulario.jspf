@@ -1,0 +1,38 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="cabecera.jspf" %>
+<main class="ficha">
+    <a class="volver" href="listar"><svg aria-hidden="true"><use href="assets/iconos.svg#volver"/></svg>Volver a contactos</a>
+    <form class="panel contenido" action="${accion}" method="post">
+        <div class="fila encabezado">
+            <span class="simbolo"><svg aria-hidden="true"><use href="assets/iconos.svg#persona"/></svg></span>
+            <div>
+                <h1>${titulo}</h1>
+                <p>Todos los campos son obligatorios.</p>
+            </div>
+        </div>
+        <c:if test="${not empty persona}">
+            <input type="hidden" name="id" value="${persona.id}">
+        </c:if>
+        <div class="campos">
+            <label>Nombre
+                <input name="nombre" id="nombre" autocomplete="given-name" required maxlength="100"
+                       pattern=".*\S.*" title="Escribe un nombre" value="${fn:escapeXml(persona.nombre)}">
+            </label>
+            <label>Apellido
+                <input name="apellido" id="apellido" autocomplete="family-name" required maxlength="100"
+                       pattern=".*\S.*" title="Escribe un apellido" value="${fn:escapeXml(persona.apellido)}">
+            </label>
+            <label>Cédula
+                <input name="cedula" id="cedula" inputmode="numeric" required maxlength="20" pattern=".*\S.*"
+                       title="Escribe una cédula" aria-describedby="nota" value="${fn:escapeXml(persona.cedula)}">
+                <small id="nota">Usa una cédula que no esté registrada en otro contacto.</small>
+            </label>
+        </div>
+        <div class="fila controles">
+            <a class="boton" href="listar">Cancelar</a>
+            <button class="boton primario" type="submit">${empty persona ? 'Guardar contacto' : 'Guardar cambios'}</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
