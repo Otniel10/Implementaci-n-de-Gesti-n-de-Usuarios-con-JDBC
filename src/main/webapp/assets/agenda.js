@@ -1,9 +1,5 @@
 'use strict';
 
-document.getElementById('abrir-ayuda').addEventListener('click', () => {
-    document.getElementById('ayuda').showModal();
-});
-
 const tabla = document.getElementById('contactos');
 if (tabla) iniciarListado();
 

@@ -37,7 +37,7 @@ h1 { font-size: 38px; letter-spacing: -.045em; line-height: 1.2; }
 h2 { font-size: 21px; letter-spacing: -.02em; }
 p, small { color: var(--secundario); }
 .ancho { width: min(1090px, 90%); margin: 0 auto 50px; }
-.fila, .marca, .boton, .ayuda, .acciones a, .volver, th button, .identidad {
+.fila, .marca, .boton, .acciones a, .volver, th button, .identidad {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -45,8 +45,8 @@ p, small { color: var(--secundario); }
 .barra { background: white; border-bottom: 1px solid var(--borde); }
 .barra .ancho { min-height: 82px; gap: 30px; margin-bottom: 0; }
 .marca { margin-right: auto; color: var(--texto); font-size: 23px; font-weight: 700; letter-spacing: -.04em; gap: 11px; }
-.ayuda, .volver { color: var(--secundario); font-size: 15px; }
-.ayuda:hover, .volver:hover, th button:hover { color: var(--azul); }
+.volver { color: var(--secundario); font-size: 15px; }
+.volver:hover, th button:hover { color: var(--azul); }
 .boton {
     padding: 11px 19px;
     border-radius: 10px;
@@ -84,7 +84,7 @@ input {
 .buscar input { padding-left: 48px; box-shadow: 0 2px 4px #24325a06; }
 .buscar svg { position: absolute; left: 17px; top: calc(50% - 10px); color: var(--secundario); }
 input::placeholder { color: #68758b; }
-.panel, dialog {
+.panel {
     background: white;
     border-radius: 18px;
     border: 1px solid var(--borde);
@@ -138,7 +138,7 @@ tbody tr:hover { background: #fbfcff; }
 /* Registro, edición y confirmación */
 .ficha { width: min(620px, 92%); margin: 42px auto; }
 .volver { width: fit-content; margin-bottom: 20px; }
-.contenido, dialog { padding: 34px; }
+.contenido { padding: 34px; }
 .encabezado { gap: 18px; }
 .encabezado h1 { font-size: 29px; margin-bottom: 4px; }
 .encabezado p { font-size: 15px; }
@@ -153,10 +153,6 @@ small { font-weight: 400; font-size: 14px; }
 .controles { padding-top: 24px; justify-content: flex-end; border-top: 1px solid var(--borde); gap: 12px; }
 .datos { padding: 22px; margin: 28px 0; background: var(--fondo); border-radius: 12px; overflow-wrap: anywhere; }
 .datos p { margin-top: 4px; }
-dialog { width: min(440px, 92%); color: var(--texto); }
-dialog::backdrop { background: #101d3f66; }
-dialog p { margin-top: 16px; }
-dialog button { margin: 24px 0 0 auto; }
 
 @media (max-width: 900px) {
     .ancho { width: 94%; }
@@ -175,7 +171,6 @@ dialog button { margin: 24px 0 0 auto; }
     .barra .ancho { gap: 12px; min-height: 68px; }
     .marca { font-size: 18px; gap: 6px; }
     .marca img { width: 30px; height: 30px; }
-    .ayuda { font-size: 0; gap: 0; padding: 6px; }
     .barra .boton { padding: 10px; font-size: 14px; gap: 4px; }
     .portada { padding: 30px 0 20px; }
     .portada img, th.acciones { display: none; }
@@ -199,7 +194,7 @@ dialog button { margin: 24px 0 0 auto; }
     .acciones a { flex: 1; justify-content: center; }
     .pie { padding: 16px; flex-wrap: wrap; font-size: 13px; }
     .ficha { margin-top: 24px; }
-    .contenido, dialog { padding: 22px 18px; }
+    .contenido { padding: 22px 18px; }
     .campos { grid-template-columns: 1fr; gap: 15px; margin: 24px 0; }
     .campos input { font-size: 16px; }
     .encabezado { gap: 12px; }
