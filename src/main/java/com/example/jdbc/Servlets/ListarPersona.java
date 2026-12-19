@@ -1,7 +1,6 @@
 package com.example.jdbc.Servlets;
 
 import com.example.jdbc.Modelo.Persona;
-import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -12,7 +11,7 @@ import java.io.IOException;
 import java.util.List;
 
 @WebServlet("/listar")
-public class Serv extends HttpServlet {
+public class ListarPersona extends HttpServlet {
 
 
     @Override

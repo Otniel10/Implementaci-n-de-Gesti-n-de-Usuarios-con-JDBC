@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet("/registrar")
-public class RegistrarUsuario extends HttpServlet {
+public class RegistrarPersona extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getRequestDispatcher("RegistrarPersona.jsp").forward(req,resp);
