@@ -4,7 +4,6 @@ const tabla = document.getElementById('contactos');
 if (tabla) iniciarListado();
 
 function iniciarListado() {
-    const buscar = document.getElementById('buscar');
     const anterior = document.getElementById('anterior');
     const siguiente = document.getElementById('siguiente');
     const porPagina = 8;
@@ -13,26 +12,20 @@ function iniciarListado() {
     let campo = 'id';
     let sentido = 1;
 
-    function normalizar(texto) {
-        return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-    }
-
-    // Solo se indexan los datos del contacto, sin las iniciales ni las acciones.
+    // Datos de cada fila que se usan para ordenar la tabla.
     const contactos = Array.from(tabla.rows, fila => {
         const id = fila.querySelector('.id').textContent;
         const nombre = fila.querySelector('.identidad span:last-child').textContent;
         const cedula = fila.querySelector('.cedula').textContent;
-        return { fila, id, nombre, cedula, texto: normalizar([id, nombre, cedula].join(' ')) };
+        return { fila, id, nombre, cedula };
     });
 
     function mostrar() {
-        const terminos = normalizar(buscar.value).split(/\s+/);
-        const resultados = contactos.filter(c => terminos.every(t => c.texto.includes(t)));
-        const total = resultados.length;
+        const total = contactos.length;
         const inicio = (pagina - 1) * porPagina;
         const fin = Math.min(inicio + porPagina, total);
         contactos.forEach(c => c.fila.hidden = true);
-        resultados.slice(inicio, fin).forEach(c => c.fila.hidden = false);
+        contactos.slice(inicio, fin).forEach(c => c.fila.hidden = false);
 
         document.getElementById('vacio').hidden = total !== 0;
         document.getElementById('resumen').textContent = total
@@ -55,12 +48,6 @@ function iniciarListado() {
             pagina = 1;
             mostrar();
         });
-    });
-    buscar.addEventListener('input', () => { pagina = 1; mostrar(); });
-    document.getElementById('limpiar')?.addEventListener('click', () => {
-        buscar.value = '';
-        buscar.focus();
-        mostrar();
     });
     anterior.addEventListener('click', () => { pagina--; mostrar(); });
     siguiente.addEventListener('click', () => { pagina++; mostrar(); });

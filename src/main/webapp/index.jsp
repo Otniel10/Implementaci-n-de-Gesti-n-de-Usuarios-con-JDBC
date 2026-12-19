@@ -9,11 +9,6 @@
     <section class="portada" aria-labelledby="titulo">
         <div class="buscador">
             <h1 id="titulo">Mis contactos <span class="contador">${fn:length(personas)}</span></h1>
-            <label class="buscar">
-                <svg aria-hidden="true"><use href="assets/iconos.svg#buscar"/></svg>
-                <input id="buscar" type="search" autocomplete="off" aria-label="Buscar por nombre, apellido, cédula o ID"
-                       placeholder="Buscar por nombre, cédula o ID">
-            </label>
         </div>
         <img src="assets/directorio.svg" alt="" width="340" height="190">
     </section>
@@ -53,16 +48,8 @@
             </tbody>
         </table>
         <div class="vacio" id="vacio" hidden>
-            <c:choose>
-                <c:when test="${empty personas}">
-                    <h2>Tu agenda está vacía</h2>
-                    <a href="registrar">Añadir el primer contacto</a>
-                </c:when>
-                <c:otherwise>
-                    <h2>No se encontraron contactos</h2>
-                    <button type="button" id="limpiar">Limpiar búsqueda</button>
-                </c:otherwise>
-            </c:choose>
+            <h2>Tu agenda está vacía</h2>
+            <a href="registrar">Añadir el primer contacto</a>
         </div>
         <div class="pie fila">
             <span role="status" id="resumen"></span>

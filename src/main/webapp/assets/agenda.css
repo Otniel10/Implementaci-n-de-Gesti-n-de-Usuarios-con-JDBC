@@ -80,9 +80,6 @@ input {
     font-weight: 400;
     min-height: 48px;
 }
-.buscar { display: block; position: relative; }
-.buscar input { padding-left: 48px; box-shadow: 0 2px 4px #24325a06; }
-.buscar svg { position: absolute; left: 17px; top: calc(50% - 10px); color: var(--secundario); }
 input::placeholder { color: #68758b; }
 .panel {
     background: white;
